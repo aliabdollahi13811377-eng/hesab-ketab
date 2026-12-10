@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153b32">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>حساب کتاب | مدیریت مالی خانواده</title>
+<style>
+:root{--green:#153b32;--green2:#1e5143;--gold:#c69b45;--bg:#f4f6f3;--card:#fff;--ink:#18231f;--muted:#78847d;--line:#e7ece8;--red:#c34d4d;--shadow:0 8px 24px rgba(19,55,44,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;padding-bottom:86px}
+header{background:linear-gradient(135deg,var(--green),#0e2a23);color:#fff;padding:24px 18px 28px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:rgba(198,155,69,.18);border:1px solid rgba(198,155,69,.5);display:grid;place-items:center;color:#e5bd70;font-size:23px}.brand b{font-size:18px;display:block}.brand small{color:#c6d6cf;font-size:11px}
+header .sub{margin-top:20px;color:#d7e4dd;font-size:12px}header .date{font-size:13px;margin-top:6px;color:#fff}
+.container{max-width:620px;margin:auto;padding:0 15px}.balance{margin-top:-13px;background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative}.balance label{color:var(--muted);font-size:12px}.balance strong{display:block;font-size:27px;margin:9px 0 13px;color:var(--green)}.balance .mini{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.025)}.stat .ico{font-size:19px}.stat small{display:block;color:var(--muted);font-size:11px;margin-top:8px}.stat b{display:block;font-size:17px;margin-top:6px}.income{color:#23815b}.expense{color:var(--red)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-title b{font-size:15px}.section-title span{font-size:11px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 7px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}.action i{font-style:normal;font-size:22px;display:block;margin-bottom:7px}.action span{font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 3px 12px rgba(0,0,0,.025)}
+.tx{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0;padding-bottom:0}.txico{width:39px;height:39px;border-radius:13px;background:#eef5f0;display:grid;place-items:center;font-size:18px}.txmain{flex:1;min-width:0}.txmain b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmain small{font-size:10px;color:var(--muted);display:block;margin-top:5px}.amount{font-size:12px;font-weight:bold;white-space:nowrap}.empty{text-align:center;color:var(--muted);font-size:12px;padding:24px 5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:var(--muted);font:inherit;font-size:10px;min-width:58px}nav button.active{color:var(--green);font-weight:bold}nav i{font-style:normal;font-size:19px;display:block;margin-bottom:3px}
+.screen{display:none}.screen.active{display:block}
+.formrow{margin:12px 0}.formrow label{display:block;font-size:12px;margin-bottom:7px;color:#59665f}.formrow input,.formrow select,.formrow textarea{width:100%;border:1px solid #dfe7e1;border-radius:12px;padding:13px;font:inherit;font-size:13px;background:#fbfcfb;outline:none}.formrow input:focus,.formrow select:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:13px;background:var(--green);color:#fff;padding:14px 18px;font:inherit;font-size:13px;width:100%;cursor:pointer}.btn.gold{background:var(--gold);color:#17251f}.btn.light{background:#edf3ef;color:var(--green)}.tabs{display:flex;gap:7px;margin:12px 0}.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px;font:inherit;font-size:11px}.tabs button.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;font-size:12px}
+.notice{font-size:11px;color:var(--muted);line-height:1.9;background:#f8f5ed;padding:12px;border-radius:12px;margin-top:14px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.settings-grid button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 8px;font:inherit;font-size:11px;color:var(--ink)}
+.modal{position:fixed;inset:0;background:#0a1712a8;display:none;align-items:flex-end;z-index:10}.modal.show{display:flex}.sheet{background:#fff;width:100%;max-width:620px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eef2ef;border-radius:10px;padding:7px 11px;font-size:18px}
+@media(min-width:650px){.container{padding:0 22px}.modal{align-items:center}.sheet{border-radius:22px;margin:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">₮</div><div><b>حساب کتاب</b><small>مدیریت مالی شخصی و خانوادگی</small></div></div><div style="font-size:11px;color:#e7c982">نسخه ۱.۰</div></div>
+ <div class="sub">امروز، وضعیت حساب خانواده شما</div><div class="date" id="today"></div>
+</header>
+<main class="container">
+ <section id="home" class="screen active">
+  <div class="balance"><label>موجودی خالص ثبت‌شده</label><strong id="net">۰ تومان</strong><div class="mini"><span>مجموع درآمد: <b id="inMini">۰</b></span><span>مجموع هزینه: <b id="outMini">۰</b></span></div></div>
+  <div class="stats">
+   <div class="stat"><div class="ico">↙️</div><small>درآمد این ماه</small><b class="income" id="incomeMonth">۰ تومان</b></div>
+   <div class="stat"><div class="ico">↗️</div><small>هزینه این ماه</small><b class="expense" id="expenseMonth">۰ تومان</b></div>
+   <div class="stat"><div class="ico">🤝</div><small>طلب از دیگران</small><b id="receivable">۰ تومان</b></div>
+   <div class="stat"><div class="ico">📌</div><small>بدهی به دیگران</small><b id="payable">۰ تومان</b></div>
+  </div>
+  <div class="section-title"><b>ثبت سریع</b><span>یک لمس تا ثبت حساب</span></div>
+  <div class="actions">
+   <button class="action" onclick="openEntry('income')"><i>➕</i><span>ثبت درآمد</span></button>
+   <button class="action" onclick="openEntry('expense')"><i>➖</i><span>ثبت هزینه</span></button>
+   <button class="action" onclick="openEntry('debt')"><i>🤝</i><span>طلب / بدهی</span></button>
+  </div>
+  <div class="section-title"><b>آخرین تراکنش‌ها</b><span onclick="go('transactions')" style="cursor:pointer">مشاهده همه ←</span></div>
+  <div class="panel" id="recent"></div>
+ </section>
+ <section id="transactions" class="screen">
+  <div class="section-title"><b>دفتر تراکنش‌ها</b><span id="txCount">۰ مورد</span></div>
+  <div class="toolbar"><input id="searchTx" placeholder="جست‌وجوی عنوان یا دسته..." oninput="renderTransactions()"></div>
+  <div class="tabs"><button class="sel" data-filter="all" onclick="setFilter('all',this)">همه</button><button data-filter="income" onclick="setFilter('income',this)">درآمد</button><button data-filter="expense" onclick="setFilter('expense',this)">هزینه</button><button data-filter="debt" onclick="setFilter('debt',this)">طلب/بدهی</button></div>
+  <div class="panel" id="allTx"></div>
+ </section>
+ <section id="reports" class="screen">
+  <div class="section-title"><b>گزارش مالی</b><span>بر اساس اطلاعات ثبت‌شده</span></div>
+  <div class="panel" id="reportBox"></div>
+  <div class="notice">گزارش‌ها فقط بر اساس تراکنش‌هایی هستند که در برنامه ثبت می‌کنید. برای محاسبه دقیق موجودی اولیه، آن را در بخش تنظیمات وارد کنید.</div>
+ </section>
+ <section id="settings" class="screen">
+  <div class="section-title"><b>تنظیمات و پشتیبان‌گیری</b></div>
+  <div class="panel">
+   <div class="formrow"><label>موجودی اولیه (تومان)</label><input id="opening" type="number" min="0" placeholder="مثلاً ۵۰۰۰۰۰۰"></div>
+   <button class="btn" onclick="saveOpening()">ذخیره موجودی اولیه</button>
+   <div class="notice">اطلاعات فعلاً فقط روی همین گوشی و همین مرورگر ذخیره می‌شود. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات حذف شود؛ مرتب نسخه پشتیبان بگیرید.</div>
+  </div>
+  <div class="section-title"><b>مدیریت اطلاعات</b></div>
+  <div class="settings-grid">
+   <button onclick="backup()">📥 دریافت نسخه پشتیبان</button>
+   <button onclick="document.getElementById('restoreFile').click()">📤 بازیابی نسخه پشتیبان</button>
+   <button onclick="if(confirm('همه تراکنش‌ها حذف شوند؟ ابتدا نسخه پشتیبان بگیرید.')){data.tx=[];save();render()}">🗑 پاک‌کردن تراکنش‌ها</button>
+   <button onclick="alert('واحد پول برنامه تومان است.')">💰 واحد پول: تومان</button>
+  </div>
+  <input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)">
+ </section>
+</main>
+<nav>
+ <button class="active" onclick="go('home',this)"><i>⌂</i>خانه</button>
+ <button onclick="go('transactions',this)"><i>▤</i>تراکنش‌ها</button>
+ <button onclick="openEntry('income')"><i>＋</i>ثبت جدید</button>
+ <button onclick="go('reports',this)"><i>▥</i>گزارش‌ها</button>
+ <button onclick="go('settings',this)"><i>⚙</i>تنظیمات</button>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">
+ <div class="sheethead"><b id="formTitle">ثبت تراکنش</b><button class="close" onclick="closeModal()">×</button></div>
+ <div class="tabs"><button id="tabIncome" onclick="changeType('income')">درآمد</button><button id="tabExpense" onclick="changeType('expense')">هزینه</button><button id="tabDebt" onclick="changeType('debt')">طلب / بدهی</button></div>
+ <div class="formrow"><label>عنوان</label><input id="title" placeholder="مثلاً خرید روزانه، حقوق، قبض برق"></div>
+ <div class="formrow"><label>مبلغ (تومان)</label><input id="amount" type="number" min="1" inputmode="numeric" placeholder="مبلغ را وارد کنید"></div>
+ <div class="formrow" id="categoryRow"><label>دسته‌بندی</label><select id="category"><option>حقوق و درآمد</option><option>خوراک و خرید خانه</option><option>قبوض و شارژ</option><option>رفت‌وآمد</option><option>درمان و سلامت</option><option>آموزش و فرزندان</option><option>پوشاک</option><option>تفریح</option><option>سایر</option></select></div>
+ <div class="formrow" id="debtRow" style="display:none"><label>نوع حساب</label><select id="debtKind"><option value="receivable">طلب من از دیگران</option><option value="payable">بدهی من به دیگران</option></select></div>
+ <div class="formrow"><label>نام شخص (اختیاری)</label><input id="person" placeholder="نام شخص یا عضو خانواده"></div>
+ <div class="formrow"><label>تاریخ</label><input id="entryDate" type="date"></div>
+ <div class="formrow"><label>توضیحات (اختیاری)</label><input id="note" placeholder="توضیح کوتاه"></div>
+ <button class="btn gold" onclick="addTx()">ثبت در دفتر حساب</button>
+</div></div>
+<script>
+const KEY='hesabketab_family_v1';
+let data={tx:[],opening:0};
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&Array.isArray(old.tx))data=old}catch(e){}
+let currentType='income',filter='all';
+const fa=n=>new Intl.NumberFormat('fa-IR').format(Math.round(Number(n)||0));
+const money=n=>fa(n)+' تومان';
+const dateFa=s=>{try{return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'short',day:'numeric'}).format(new Date(s+'T12:00:00'))}catch(e){return s}};
+const today=new Date();document.getElementById('today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(today);
+document.getElementById('entryDate').value=today.toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function totals(){let inc=0,exp=0,rec=0,pay=0;data.tx.forEach(t=>{if(t.type==='income')inc+=t.amount;if(t.type==='expense')exp+=t.amount;if(t.type==='debt'){if(t.kind==='receivable')rec+=t.amount;else pay+=t.amount}});return{inc,exp,rec,pay,net:Number(data.opening||0)+inc-exp}}
+function render(){let t=totals();document.getElementById('net').textContent=money(t.net);document.getElementById('inMini').textContent=money(t.inc);document.getElementById('outMini').textContent=money(t.exp);document.getElementById('receivable').textContent=money(t.rec);document.getElementById('payable').textContent=money(t.pay);
+let m=today.getMonth(),y=today.getFullYear(),mi=0,me=0;data.tx.forEach(x=>{let d=new Date(x.date+'T12:00:00');if(d.getMonth()===m&&d.getFullYear()===y){if(x.type==='income')mi+=x.amount;if(x.type==='expense')me+=x.amount}});
+document.getElementById('incomeMonth').textContent=money(mi);document.getElementById('expenseMonth').textContent=money(me);
+document.getElementById('opening').value=data.opening||'';renderRecent();renderTransactions();renderReport()}
+function txHtml(t){let sym=t.type==='income'?'＋':t.type==='expense'?'−':'↔',cls=t.type==='income'?'income':t.type==='expense'?'expense':(t.kind==='receivable'?'income':'expense'),prefix=t.type==='income'?'+':t.type==='expense'?'−':(t.kind==='receivable'?'طلب ':'بدهی ');return `<div class="tx"><div class="txico">${sym}</div><div class="txmain"><b>${esc(t.title)}</b><small>${dateFa(t.date)} · ${esc(t.category|| (t.kind==='receivable'?'طلب از شخص':'بدهی به شخص'))}${t.person?' · '+esc(t.person):''}</small></div><div class="amount ${cls}">${prefix}${money(t.amount)}</div></div>`}
+function renderRecent(){let a=[...data.tx].sort((x,y)=>y.created-x.created).slice(0,5);document.getElementById('recent').innerHTML=a.length?a.map(txHtml).join(''):'<div class="empty">هنوز تراکنشی ثبت نشده است.<br>از دکمه‌های ثبت سریع شروع کنید.</div>'}
+function renderTransactions(){let q=(document.getElementById('searchTx').value||'').trim().toLowerCase();let a=[...data.tx].sort((x,y)=>y.created-x.created).filter(t=>(filter==='all'||t.type===filter)&&(!q||(t.title+' '+(t.category||'')+' '+(t.person||'')).toLowerCase().includes(q)));document.getElementById('txCount').textContent=fa(a.length)+' مورد';document.getElementById('allTx').innerHTML=a.length?a.map(txHtml).join(''):'<div class="empty">موردی برای نمایش وجود ندارد.</div>'}
+function renderReport(){let t=totals();document.getElementById('reportBox').innerHTML=`<div class="tx"><div class="txmain"><b>موجودی اولیه</b></div><b>${money(data.opening)}</b></div><div class="tx"><div class="txmain"><b>کل درآمدها</b></div><b class="income">${money(t.inc)}</b></div><div class="tx"><div class="txmain"><b>کل هزینه‌ها</b></div><b class="expense">${money(t.exp)}</b></div><div class="tx"><div class="txmain"><b>مانده خالص</b></div><b>${money(t.net)}</b></div><div class="tx"><div class="txmain"><b>طلب‌ها</b></div><b class="income">${money(t.rec)}</b></div><div class="tx"><div class="txmain"><b>بدهی‌ها</b></div><b class="expense">${money(t.pay)}</b></div>`}
+function go(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let b=[...document.querySelectorAll('nav button')].find(x=>x.textContent.includes(id==='home'?'خانه':id==='transactions'?'تراکنش‌ها':id==='reports'?'گزارش‌ها':'تنظیمات'));if(b)b.classList.add('active')}}
+function openEntry(type){changeType(type);document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function changeType(type){currentType=type;document.getElementById('tabIncome').classList.toggle('sel',type==='income');document.getElementById('tabExpense').classList.toggle('sel',type==='expense');document.getElementById('tabDebt').classList.toggle('sel',type==='debt');document.getElementById('debtRow').style.display=type==='debt'?'block':'none';document.getElementById('categoryRow').style.display=type==='debt'?'none':'block';document.getElementById('formTitle').textContent=type==='income'?'ثبت درآمد':type==='expense'?'ثبت هزینه':'ثبت طلب یا بدهی'}
+function addTx(){let title=document.getElementById('title').value.trim(),amount=Number(document.getElementById('amount').value);if(!title||!amount||amount<1){alert('لطفاً عنوان و مبلغ معتبر وارد کنید.');return}let t={id:Date.now(),created:Date.now(),type:currentType,title,amount,date:document.getElementById('entryDate').value||today.toISOString().slice(0,10),person:document.getElementById('person').value.trim(),note:document.getElementById('note').value.trim(),category:currentType==='debt'?'':document.getElementById('category').value,kind:currentType==='debt'?document.getElementById('debtKind').value:''};data.tx.push(t);save();render();closeModal();['title','amount','person','note'].forEach(id=>document.getElementById(id).value='');alert('تراکنش با موفقیت ثبت شد.')}
+function setFilter(f,b){filter=f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');renderTransactions()}
+function saveOpening(){data.opening=Math.max(0,Number(document.getElementById('opening').value)||0);save();render();alert('موجودی اولیه ذخیره شد.')}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hesab-ketab-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.tx))throw 0;if(confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟')){data={tx:d.tx,opening:Number(d.opening)||0};save();render();alert('بازیابی انجام شد.')}}catch(err){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);e.target.value=''}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body></html>
